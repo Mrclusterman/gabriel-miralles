@@ -42,3 +42,8 @@ next-env.d.ts
 .taste-skill/
 assets/
 out/
+
+# browser checks
+/verificacion/
+/test-results/
+/playwright-report/

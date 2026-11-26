@@ -170,7 +170,7 @@ a {
 	color: var(--hero-text);
 	display: flex;
 	justify-content: space-between;
-	align-items: baseline;
+	align-items: center;
 	font-size: var(--step-small);
 	font-weight: 600;
 }
@@ -179,6 +179,11 @@ a {
 	gap: 1.5rem;
 }
 .hero-nav a {
+	display: inline-flex; /* 44 × 44 px to tap */
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	min-width: 44px;
 	text-decoration: none;
 	transition: opacity var(--t-hover) var(--ease-out);
 }
@@ -502,6 +507,9 @@ a {
 	line-height: 1.1;
 }
 .footer-rows a:not(.button) {
+	display: inline-flex; /* 44 px to tap */
+	align-items: center;
+	min-height: 44px;
 	text-decoration: underline;
 	text-decoration-thickness: 0.05em;
 	text-decoration-color: transparent;
@@ -510,6 +518,10 @@ a {
 .footer-rows a:not(.button):hover,
 .footer-rows a:not(.button):focus-visible {
 	text-decoration-color: currentColor;
+}
+/* The address is one long word: on a phone the three contact rows shrink together so it fits */
+.footer-rows a:not(.button) {
+	font-size: min(1em, 5vw);
 }
 .footer-rows li:last-child {
 	padding-top: 1.5rem;
@@ -537,7 +549,7 @@ a {
 		grid-template-columns: 1fr;
 	}
 	.hero-name {
-		font-size: 14vw;
+		font-size: 12.5vw; /* "Miralles" fits its column next to the photo */
 	}
 	.about-photo {
 		grid-column: 1 / span 6;
@@ -620,7 +632,7 @@ a {
 		grid-column: 1 / -1;
 	}
 	.footer-invite {
-		font-size: 11vw;
+		font-size: 9.5vw; /* "developer?" fits next to the face at 320 px */
 	}
 	.footer-face {
 		width: 5rem;

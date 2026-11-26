@@ -82,6 +82,9 @@ jobs:
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The built site in a real browser at 320–1280 px (e2e/verificar.spec.ts): nothing is deployed if it fails
+      - name: Check the site in a browser
+        run: npx playwright install --with-deps chromium && npx playwright test
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
