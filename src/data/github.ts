@@ -1,3 +1,4 @@
+import { mkdir, writeFile } from "node:fs/promises";
 import type { Project } from "@/types";
 
 const USER = "Mrclusterman";
@@ -50,7 +51,7 @@ export async function githubProjects(): Promise<Project[]> {
 		[`users/${USER}/repos?type=owner`, ...ORGS.map((org) => `orgs/${org}/repos?type=public`)].map(async (path) => {
 			const res = await fetch(`https://api.github.com/${path}&sort=pushed&per_page=100`, { headers: auth });
 			if (!res.ok) throw new Error(`GitHub API: ${res.status} ${res.statusText}`);
-			return (await res.json()) as (Repo & { fork: boolean; archived: boolean; default_branch: string; private: boolean })[];
+			return (await res.json()) as (Repo & { fork: boolean; archived: boolean; private: boolean })[];
 		})
 	);
 	const rank = (name: string) => (PINNED.includes(name) ? PINNED.indexOf(name) : PINNED.length);
@@ -68,8 +69,15 @@ export async function githubProjects(): Promise<Project[]> {
 				});
 				if (manifest.status === 404) return null;
 				if (!manifest.ok) throw new Error(`${repo.name}: portfolio.json ${manifest.status}`);
-				const image = `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch}/.github/portfolio.jpg`;
-				return toProject(repo, await manifest.json(), image);
+				// La captura se sirve desde la propia web: si GitHub falla, falla el build y no lo nota quien la visita
+				const shot = await fetch(`https://api.github.com/repos/${repo.full_name}/contents/.github/portfolio.jpg`, {
+					headers: { ...auth, Accept: "application/vnd.github.raw+json" },
+				});
+				if (!shot.ok) throw new Error(`${repo.name}: portfolio.jpg ${shot.status}`);
+				const image = `images/projects/${repo.full_name.replace("/", "-")}.jpg`;
+				await mkdir("public/images/projects", { recursive: true });
+				await writeFile(`public/${image}`, Buffer.from(await shot.arrayBuffer()));
+				return toProject(repo, await manifest.json(), `./${image}`);
 			})
 	);
 	return found.filter((project) => project !== null);

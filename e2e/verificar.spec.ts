@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 // Looks at the real built site at four widths: a full-page screenshot of each and a report in verificacion/<width>/.
 // Fails on console errors, horizontal overflow, things sticking out of their box, tap targets under 44 px, broken
-// section links and images that do not load. Run with `npm run verificar`, then look at the screenshots.
+// section links and images that do not load or come from another site. Run with `npm run verificar`, then look at the screenshots.
 
 const WIDTHS = [320, 375, 768, 1280];
 const OUT = join(process.cwd(), "verificacion/"); // Playwright runs from the repo root
@@ -34,7 +34,10 @@ function inspect(min: number): string[] {
 		const id = new URL(a.href).hash.slice(1);
 		if (new URL(a.href).pathname === location.pathname && id && !document.getElementById(id)) found.push(`broken section link: ${a.href}`);
 	}
-	for (const img of document.querySelectorAll("img")) if (img.complete && img.naturalWidth === 0) found.push(`image does not load: ${img.src}`);
+	for (const img of document.querySelectorAll("img")) {
+		if (img.complete && img.naturalWidth === 0) found.push(`image does not load: ${img.src}`);
+		if (new URL(img.src).origin !== location.origin) found.push(`image from another site: ${img.src}`);
+	}
 	return found;
 }
 
