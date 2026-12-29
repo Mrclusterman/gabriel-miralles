@@ -1,51 +1,37 @@
-# Gabriel Miralles - Full-Stack Developer Portfolio
+# Gabriel Miralles: portfolio
 
-This is the source code for my personal portfolio, a Full-Stack Developer with a knack for crafting functional and visually appealing web applications.
+Source code of my personal site: **[mrclusterman.github.io/gabriel-miralles](https://mrclusterman.github.io/gabriel-miralles/)**
 
-![Preview](./imagen.png)
+![First screen of the site](.github/portfolio.jpg)
 
-## 🚀 Technologies Used
+A single static page built with [Next.js](https://nextjs.org), React and TypeScript, with plain CSS and no UI library.
 
--   **Framework:** [Next.js](https://nextjs.org) (built with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app))
--   **Styling:** Custom CSS for a sleek and professional design.
--   **Fonts:** Optimized with [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) using the [Geist](https://vercel.com/font) font family.
--   **Deployment:** Hosted seamlessly on the [Vercel](https://vercel.com) platform.
+## How the project list works
 
-## 💻 Features
+"Selected work" builds itself from GitHub at build time ([`src/data/github.ts`](src/data/github.ts)). A public repo of
+mine shows up when it has these two files:
 
--   **Homepage:** A clean and engaging introduction with a brief overview of skills and experience.
--   **Projects Section:** Showcases key projects and accomplishments.
--   **Experience Section:** Highlights professional roles and career achievements.
--   **Dark Mode:** Modern and elegant design with a dark theme.
+- `.github/portfolio.json`: `kind`, `description`, `technologies` and `imageAlt`; `title` and `year` are optional.
+- `.github/portfolio.jpg`: a 960×720 screenshot. It is downloaded during the build and served from this site.
 
-## 🛠️ Getting Started
+The link comes from the repo's homepage field. Private projects go by hand in [`src/data/projects.ts`](src/data/projects.ts).
 
-1. Clone the repository.
-2. Install dependencies:
+## Running it
 
-    ```bash
-    npm install
+Needs Node 24.
 
-     Start the development server:
+```bash
+npm ci
+npm run dev         # http://localhost:3000/gabriel-miralles
+npm test            # unit tests
+npm run verificar   # build, then check the page in a real browser at 320, 375, 768 and 1280 px
+```
 
-     npm run dev
+The build calls the GitHub API: set `GITHUB_TOKEN` to avoid its rate limit. The browser check needs Chromium
+(`npx playwright install chromium`) and leaves its screenshots in `verificacion/`.
 
-     Open http://localhost:3000 in your browser to view the page.
-    ```
+## Deployment
 
-🌟 Additional Resources
-
-To learn more about developing with Next.js, check out these resources:
-
-    Next.js Documentation
-    Interactive Next.js Tutorial
-    Next.js GitHub Repository
-
-🌐 Deployment on Vercel
-
-This project is deployed effortlessly using the Vercel Platform. For more details, refer to the deployment documentation.
-📩 Contact
-
-Have questions or want to collaborate? Feel free to contact me through my website!
-
-Let me know if you’d like further customizations or additional sections added. 😊
+GitHub Actions builds the site, runs the browser check and publishes it to GitHub Pages on every push to `master`, and
+once a day to pick up project changes ([`nextjs.yml`](.github/workflows/nextjs.yml)). If a check fails, the previous
+version stays online.
