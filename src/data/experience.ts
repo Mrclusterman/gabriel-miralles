@@ -35,7 +35,7 @@ export const experiences: Entry[] = [
 		place: "NTT DATA",
 		period: "Mar 2022 – Jun 2022",
 		summary:
-			"Improved the performance of Angular interfaces, tested endpoints with Postman and worked with a shared GitHub workflow.",
-		technologies: ["Angular", "TypeScript", "Postman"],
+			"Improved the performance of Angular interfaces, tested endpoints with Postman, tracked tasks in Jira and worked with a shared GitHub workflow.",
+		technologies: ["Angular", "TypeScript", "Postman", "Jira"],
 	},
 ];
